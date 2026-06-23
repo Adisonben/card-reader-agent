@@ -1,0 +1,69 @@
+========================================================================
+Card Reader Agent (card-reader.exe) User Manual
+========================================================================
+
+This program is an agent for reading data from Thai National ID Cards
+via a Smart Card Reader. It starts a local server on your computer.
+
+------------------------------------------------------------------------
+System Requirements Before Use
+------------------------------------------------------------------------
+1. Plug the Smart Card Reader into a USB port on your computer.
+2. Ensure the driver for the Smart Card Reader is installed (normally, Windows will download and install it automatically).
+3. Check if the Windows Smart Card service is running:
+   - Press the Windows + R keys on your keyboard.
+   - Type "services.msc" and press Enter.
+   - Find the service named "Smart Card".
+   - Check the Status column; it must show "Running".
+     (If not, right-click and select Properties -> change Startup type to Automatic -> click Start).
+
+------------------------------------------------------------------------
+Usage Steps
+------------------------------------------------------------------------
+1. Double-click the "card-reader.exe" file.
+2. A black command prompt/console window will open.
+3. If running successfully, you will see a message indicating the server has started, such as:
+   "Uvicorn running on http://127.0.0.1:8181 (Press CTRL+C to quit)"
+4. Do not close this window while using the application. If closed, the server will stop working immediately.
+
+------------------------------------------------------------------------
+Testing and Developer Documentation (API)
+------------------------------------------------------------------------
+The server runs on localhost on port 8181 only.
+You can use your browser or system to connect via the following endpoints:
+
+1. Check card reader connection status (GET):
+   URL: http://127.0.0.1:8181/health
+   Response format:
+   {
+     "status": "ok",
+     "readerConnected": true
+   }
+
+2. Read data from the inserted ID card (GET):
+   URL: http://127.0.0.1:8181/read-card
+   * Insert the Thai ID Card into the reader before calling this endpoint.
+   Response format:
+   {
+     "success": true,
+     "data": {
+       "citizenId": "1234567890123",
+       "fullNameTh": "นาย สมชาย ขยันเรียน",
+       "fullNameEn": "Mr. Somchai Khayanrian",
+       "birthDate": "1990-01-01",
+       "gender": "ชาย",
+       "address": "123/4 หมู่ที่ 5 ต.ตัวอย่าง อ.เมือง จ.กรุงเทพมหานคร",
+       "photoBase64": "/9j/4AAQSkZJRg..." (Base64 image data that can be displayed immediately)
+     }
+   }
+
+------------------------------------------------------------------------
+Basic Troubleshooting
+------------------------------------------------------------------------
+- If you get the "No card reader detected" error:
+  Please check if the card reader is plugged in securely, or try changing the USB port.
+- If you get the "Card not found" error:
+  Please check if the Thai ID Card is inserted in the correct direction (gold chip facing up and inserted into the device).
+- If your browser or application cannot connect to the agent:
+  This program has CORS (Cross-Origin Resource Sharing) enabled to allow all domains.
+  Please make sure the URL address or port is not misspelled.
